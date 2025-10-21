@@ -1,0 +1,16 @@
+import os
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+# Token do bot — pegaremos ele da variável de ambiente (no Render)
+TOKEN = os.environ["8287349731:AAH93WatXPYorBQSQyMWgCeHoye8rHGi3q4"]
+
+# Comando /start
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Olá! 👋 Eu sou seu bot do Telegram. Tudo pronto para começar!")
+
+# Cria e executa o bot
+app = ApplicationBuilder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+
+app.run_polling()
